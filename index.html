@@ -66,7 +66,8 @@
     }
 
     .terminal-sub {
-      font-size: 15px;
+      font-size: 14px;
+      line-height: 1.5;
       color: #a8ff99;
       margin-bottom: 24px;
       letter-spacing: 1px;
@@ -181,7 +182,7 @@
       background: radial-gradient(circle at 35% 35%, #d9ffd3, #39ff14 55%, #0b4f06 100%);
       box-shadow: 0 0 42px rgba(57, 255, 20, 0.85);
       cursor: pointer;
-      z-index: 10;
+      z-index: 25;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -321,8 +322,11 @@
   <!-- SCREEN 1: PASSWORD TERMINAL -->
   <div id="login-screen">
     <h1 class="pixel-title">ACCESS REQUIRED</h1>
-    <p class="terminal-sub">&gt; ALIEN ORBITAL SYSTEM v2.0 &lt;<br>PASSCODE: MI ESTRELLA</p>
-    <input type="text" id="password-input" placeholder="ENTER PASSCODE..." autocomplete="off" />
+    <p class="terminal-sub">
+      &gt; ALIEN ORBITAL SYSTEM v2.0 &lt;<br><br>
+      HINT: Think of what I called you a few times... you shine bright
+    </p>
+    <input type="password" id="password-input" placeholder="ENTER PASSCODE..." autocomplete="off" />
     <br />
     <button class="alien-btn" id="unlock-btn">[ UNLOCK ]</button>
     <div id="error-msg"></div>
@@ -370,7 +374,7 @@
     // Clickable Center Star (Big Finale Message)
     const centerStarData = {
       name: "MI ESTRELLA ★",
-      image: "", // Optional: put a filename like "gfx.png" if you want it above the letter!
+      image: "masagfxx.jpg",
       message: `TRANSMISSION 00 // FINAL LOG: FOR MI ESTRELLA
 
 Okay, first of all… happy ACTUAL 19th birthday, mi hermana. (I know, I know—I literally launched the early transmission on the 22nd because I was exhausted and mixed up the date, and I’m still laughing at myself for that. Did you seriously think that was all I had planned? Thank god I didn’t spoil everything.) Honestly, I’m actually glad I get a second chance to say more, because two messages couldn't even begin to hold everything I want to tell you—there are just too many lovely things about you.
@@ -388,31 +392,31 @@ And just to add to what I said earlier about wanting to show up for you even bet
 Thank you for being my sister, MI ESTRELLA. There’s still so much more I could say, and I can’t wait for another year of us. I love you so, so much! 💗🥹🫂🎉`
     };
 
-    // Orbiting Planets (Add your uploaded GitHub filenames in "image")
+    // Orbiting Planets
     const planetsData = [
       {
         name: "PLANET 01",
         gradient: "radial-gradient(circle at 30% 30%, #7dffb3, #18a558 60%, #063b1e)",
-        image: "", // e.g. "gfx.png"
-        message: "MEMORY LOG 01...\n\nUpload your GFX photo to GitHub and put its filename in image: \"gfx.png\" to display it right here!"
+        image: "us1.jpg",
+        message: "MEMORY LOG 01...\n\nI still love this one so much 💗"
       },
       {
         name: "PLANET 02",
         gradient: "radial-gradient(circle at 30% 30%, #a29bfe, #6c5ce7 60%, #2d1f73)",
-        image: "", // e.g. "photo1.jpg"
-        message: "MEMORY LOG 02...\n\nUpload a photo to GitHub and drop its filename into this planet to show it off!"
+        image: "us2.jpg",
+        message: "MEMORY LOG 02...\n\nForever grateful we ended up in that lab together!"
       },
       {
         name: "PLANET 03",
         gradient: "radial-gradient(circle at 30% 30%, #74b9ff, #0984e3 60%, #04325c)",
-        image: "", // e.g. "photo2.jpg"
-        message: "MEMORY LOG 03...\n\nAnother slot ready for a photo, inside joke, or screenshot."
+        image: "us3.jpg",
+        message: "MEMORY LOG 03...\n\nMy sister for life 🫂✨"
       },
       {
         name: "PLANET 04",
         gradient: "radial-gradient(circle at 30% 30%, #fdcb6e, #e17055 60%, #5c2618)",
-        image: "", // e.g. "photo3.jpg"
-        message: "MEMORY LOG 04...\n\nOne more orbit slot—then click the glowing center star (MI ESTRELLA) for your final transmission!"
+        image: "us4.png",
+        message: "MEMORY LOG 04...\n\nOne more orbit—now click the glowing center star (MI ESTRELLA) for your final transmission!"
       }
     ];
 
@@ -466,7 +470,7 @@ Thank you for being my sister, MI ESTRELLA. There’s still so much more I could
         loginScreen.classList.add("hidden");
         planetaryScreen.classList.add("active");
       } else {
-        errorMsg.textContent = "> ACCESS DENIED: TRY 'MI ESTRELLA'";
+        errorMsg.textContent = "> ACCESS DENIED: INVALID PASSCODE";
         passInput.value = "";
       }
     }
